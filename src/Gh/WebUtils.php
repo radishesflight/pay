@@ -99,7 +99,7 @@ class WebUtils
     public static function buildForm($url, $params)
     {
         $buildedFields = self::buildHiddenFields($params);
-        return '<form name="auto_submit_form" method="post" action="' . $url . '">' . "\n" . $buildedFields . '<input type="submit" value="立刻提交" style="display:none" >' . "\n" . '</form>' . "\n" . '';
+        return '<form name="auto_submit_form" method="post" action="' . $url . '">' . "\n" . $buildedFields . '<input type="submit" value="立刻提交" style="display:none" >' . "\n" . '</form>' . "\n" . '<script>document.forms[0].submit();</script>';
     }
 
     public static function buildHiddenFields($params)

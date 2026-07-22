@@ -17,14 +17,11 @@ class AES
         $plaintext = trim($plaintext);
         if ($plaintext == '') return '';
 
-        $key = base64_decode($key);
-        $key = substr($key, 0, 16);
+        $key = self::substr($key, 0, 16);
 
-        $blockSize = 16;
-        $padding = $blockSize - strlen($plaintext) % $blockSize;
-        $plaintext .= str_repeat(chr($padding), $padding);
+        $iv = str_repeat("\0", 16);
 
-        $encrypted = openssl_encrypt($plaintext, 'AES-128-CBC', $key, OPENSSL_RAW_DATA | OPENSSL_NO_PADDING, str_repeat("\0", 16));
+        $encrypted = openssl_encrypt($plaintext, 'AES-128-CBC', $key, OPENSSL_RAW_DATA, $iv);
 
         return base64_encode($encrypted);
     }
@@ -39,14 +36,31 @@ class AES
     {
         if ($encrypted == '') return '';
 
-        $key = base64_decode($key);
-        $key = substr($key, 0, 16);
+        $ciphertext_dec = base64_decode($encrypted);
+        if ($ciphertext_dec === false) return '';
 
-        $decrypted = openssl_decrypt(base64_decode($encrypted), 'AES-128-CBC', $key, OPENSSL_RAW_DATA | OPENSSL_NO_PADDING, str_repeat("\0", 16));
+        $key = self::substr($key, 0, 16);
 
-        $padding = ord($decrypted[strlen($decrypted) - 1]);
-        $decrypted = substr($decrypted, 0, -$padding);
+        $iv = str_repeat("\0", 16);
 
-        return $decrypted;
+        $decrypted = openssl_decrypt($ciphertext_dec, 'AES-128-CBC', $key, OPENSSL_RAW_DATA, $iv);
+
+        return $decrypted === false ? '' : $decrypted;
+    }
+
+    /**
+     * Returns the length of the given string.
+     */
+    private static function strlen($string)
+    {
+        return extension_loaded('mbstring') ? mb_strlen($string, '8bit') : strlen($string);
+    }
+
+    /**
+     * Returns the portion of string specified by the start and length parameters.
+     */
+    private static function substr($string, $start, $length)
+    {
+        return extension_loaded('mbstring') ? mb_substr($string, $start, $length, '8bit') : substr($string, $start, $length);
     }
 }

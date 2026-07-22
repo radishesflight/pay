@@ -46,7 +46,7 @@ class IcbcConstants
     public static $DATE_TIME_FORMAT = "Y-m-d H:i:s";
 
     /** Date默认时区 **/
-    public static $DATE_TIMEZONE = "Asia/Shanghai";
+    public static $DATE_TIMEZONE = "Etc/GMT-8";
 
     /** UTF-8字符集 **/
     public static $CHARSET_UTF8 = "UTF-8";
