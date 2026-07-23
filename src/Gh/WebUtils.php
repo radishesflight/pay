@@ -55,7 +55,16 @@ class WebUtils
 
         $response = curl_exec($ch);
         $resinfo = curl_getinfo($ch);
+//        $curlError = curl_error($ch);
         curl_close($ch);
+
+//        echo "=== CURL DEBUG ===\n";
+//        echo "URL: " . $url . "\n";
+//        echo "HTTP Code: " . $resinfo["http_code"] . "\n";
+//        echo "CURL Error: " . $curlError . "\n";
+//        echo "Response Length: " . strlen($response) . "\n";
+//        echo "Response: " . $response . "\n";
+//        echo "=== END DEBUG ===\n";
 
         if ($resinfo["http_code"] != 200) {
             throw new \Exception("response status code is not valid. status code: " . $resinfo["http_code"]);
