@@ -29,13 +29,16 @@ class A2Xml
         return $requestData;
     }
 
-    public function execute($url, $data, $pemPath)
+    public function execute($url, $data, $pemPath,$excludeFields=[])
     {
 //拼装过的需要签名的字符串串
 //字典排序$data
         ksort($data);
         $sign = '';
         foreach ($data as $key => $value) {
+            if (in_array($key, $excludeFields)) {
+                continue;
+            }
             $sign .= $key . '=' . $value . "&";
 
         }
